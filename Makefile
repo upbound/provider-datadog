@@ -59,7 +59,7 @@ CRDDIFF_VERSION = v0.12.1
 KUBECTL_VALIDATE_VERSION ?= v0.0.4
 # The CLI is published separately from the chart; this is the newest
 # release available on releases.crossplane.io.
-CROSSPLANE_CLI_VERSION = v2.5.0
+CROSSPLANE_CLI_VERSION = v2.5.1
 # for e2e testing
 CROSSPLANE_VERSION = 2.5.0
 -include build/makelib/k8s_tools.mk
