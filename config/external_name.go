@@ -172,9 +172,13 @@ var terraformPluginFrameworkExternalNameConfigs = map[string]config.ExternalName
 	// from the two attributes.
 	"datadog_rum_operation_journey_link": config.TemplatedStringAsIdentifier("", "{{ .parameters.operation_id }}:{{ .parameters.journey_id }}"),
 	"datadog_rum_retention_filter":       datadogExternalNameWithInjectedNilUUID(),
-	"datadog_rum_retention_quota":        datadogExternalNameWithInjectedNilUUID(),
-	"datadog_saml_idp_metadata":          datadogExternalNameWithInjectedNilUUID(),
-	"datadog_secure_embed_dashboard":     datadogExternalNameWithInjectedNilUUID(),
+	// The order is a property of the application and its Terraform id is the
+	// application id. Read lists the filters by application_id and never sets
+	// the id, so it has to be derived from the parameters.
+	"datadog_rum_retention_filters_order": config.TemplatedStringAsIdentifier("", "{{ .parameters.application_id }}"),
+	"datadog_rum_retention_quota":         datadogExternalNameWithInjectedNilUUID(),
+	"datadog_saml_idp_metadata":           datadogExternalNameWithInjectedNilUUID(),
+	"datadog_secure_embed_dashboard":      datadogExternalNameWithInjectedNilUUID(),
 	// A default inbox rule exists in every organization and cannot be created
 	// or deleted: the external name must be the id of an existing rule.
 	"datadog_security_findings_default_inbox_rule":     datadogExternalNameWithInjectedNilUUID(),

@@ -1,0 +1,80 @@
+apiVersion: datadog.m.upbound.io/v1alpha1
+kind: RUMRetentionFiltersOrder
+metadata:
+  annotations:
+    meta.upbound.io/example-id: datadog/v1alpha1/rumretentionfiltersorder
+    upjet.upbound.io/manual-intervention: The API requires the complete ordered list of the application's retention filters, including the default ones Datadog creates with the application; replace retentionFilterIdsRefs with a retentionFilterIds list of all retention filter IDs of the application.
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+  namespace: upbound-system
+spec:
+  forProvider:
+    applicationIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: rumretentionfiltersorder-foo
+    retentionFilterIdsRefs:
+    - name: rumretentionfiltersorder-replays
+    - name: rumretentionfiltersorder-errors
+
+---
+
+apiVersion: datadog.m.upbound.io/v1alpha1
+kind: RUMRetentionFilter
+metadata:
+  annotations:
+    meta.upbound.io/example-id: datadog/v1alpha1/rumretentionfiltersorder
+  labels:
+    testing.upbound.io/example-name: rumretentionfiltersorder-replays
+  name: rumretentionfiltersorder-replays
+  namespace: upbound-system
+spec:
+  forProvider:
+    applicationIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: rumretentionfiltersorder-foo
+    enabled: true
+    eventType: session
+    name: testing.rum.replays
+    query: '@session.has_replay:true'
+    sampleRate: 60
+
+---
+
+apiVersion: datadog.m.upbound.io/v1alpha1
+kind: RUMRetentionFilter
+metadata:
+  annotations:
+    meta.upbound.io/example-id: datadog/v1alpha1/rumretentionfiltersorder
+  labels:
+    testing.upbound.io/example-name: rumretentionfiltersorder-errors
+  name: rumretentionfiltersorder-errors
+  namespace: upbound-system
+spec:
+  forProvider:
+    applicationIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: rumretentionfiltersorder-foo
+    enabled: true
+    eventType: error
+    name: testing.rum.errors
+    query: ''
+    sampleRate: 100
+
+---
+
+apiVersion: datadog.m.upbound.io/v1alpha1
+kind: RUMApplication
+metadata:
+  annotations:
+    meta.upbound.io/example-id: datadog/v1alpha1/rumretentionfiltersorder
+  labels:
+    testing.upbound.io/example-name: rumretentionfiltersorder-foo
+  name: rumretentionfiltersorder-foo
+  namespace: upbound-system
+spec:
+  forProvider:
+    name: my-application
+    productAnalyticsRetentionState: NONE
+    rumEventProcessingState: ALL
+    type: browser
