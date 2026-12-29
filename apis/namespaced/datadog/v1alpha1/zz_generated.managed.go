@@ -1167,6 +1167,46 @@ func (mg *RUMRetentionFilter) SetWriteConnectionSecretToReference(r *xpv2.LocalS
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
+// GetCondition of this RUMRetentionFiltersOrder.
+func (mg *RUMRetentionFiltersOrder) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetManagementPolicies of this RUMRetentionFiltersOrder.
+func (mg *RUMRetentionFiltersOrder) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this RUMRetentionFiltersOrder.
+func (mg *RUMRetentionFiltersOrder) GetProviderConfigReference() *xpv2.ProviderConfigReference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this RUMRetentionFiltersOrder.
+func (mg *RUMRetentionFiltersOrder) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this RUMRetentionFiltersOrder.
+func (mg *RUMRetentionFiltersOrder) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetManagementPolicies of this RUMRetentionFiltersOrder.
+func (mg *RUMRetentionFiltersOrder) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this RUMRetentionFiltersOrder.
+func (mg *RUMRetentionFiltersOrder) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this RUMRetentionFiltersOrder.
+func (mg *RUMRetentionFiltersOrder) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
 // GetCondition of this RUMRetentionQuota.
 func (mg *RUMRetentionQuota) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)

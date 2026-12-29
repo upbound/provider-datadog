@@ -71,6 +71,7 @@ import (
 	rumoperation "github.com/upbound/provider-datadog/internal/controller/cluster/datadog/rumoperation"
 	rumoperationjourneylink "github.com/upbound/provider-datadog/internal/controller/cluster/datadog/rumoperationjourneylink"
 	rumretentionfilter "github.com/upbound/provider-datadog/internal/controller/cluster/datadog/rumretentionfilter"
+	rumretentionfiltersorder "github.com/upbound/provider-datadog/internal/controller/cluster/datadog/rumretentionfiltersorder"
 	rumretentionquota "github.com/upbound/provider-datadog/internal/controller/cluster/datadog/rumretentionquota"
 	secureembeddashboard "github.com/upbound/provider-datadog/internal/controller/cluster/datadog/secureembeddashboard"
 	serviceaccesstoken "github.com/upbound/provider-datadog/internal/controller/cluster/datadog/serviceaccesstoken"
@@ -241,6 +242,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		rumoperation.Setup,
 		rumoperationjourneylink.Setup,
 		rumretentionfilter.Setup,
+		rumretentionfiltersorder.Setup,
 		rumretentionquota.Setup,
 		secureembeddashboard.Setup,
 		serviceaccesstoken.Setup,
@@ -417,6 +419,7 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		rumoperation.SetupGated,
 		rumoperationjourneylink.SetupGated,
 		rumretentionfilter.SetupGated,
+		rumretentionfiltersorder.SetupGated,
 		rumretentionquota.SetupGated,
 		secureembeddashboard.SetupGated,
 		serviceaccesstoken.SetupGated,
@@ -592,6 +595,7 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		rumoperation.SetupWebhookWithManager,
 		rumoperationjourneylink.SetupWebhookWithManager,
 		rumretentionfilter.SetupWebhookWithManager,
+		rumretentionfiltersorder.SetupWebhookWithManager,
 		rumretentionquota.SetupWebhookWithManager,
 		secureembeddashboard.SetupWebhookWithManager,
 		serviceaccesstoken.SetupWebhookWithManager,

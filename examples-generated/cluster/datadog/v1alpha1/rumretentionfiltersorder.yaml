@@ -1,0 +1,52 @@
+apiVersion: datadog.upbound.io/v1alpha1
+kind: RUMRetentionFiltersOrder
+metadata:
+  annotations:
+    meta.upbound.io/example-id: datadog/v1alpha1/rumretentionfiltersorder
+  labels:
+    testing.upbound.io/example-name: my_rum_retention_filters_order
+  name: my-rum-retention-filters-order
+spec:
+  forProvider:
+    applicationIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: datadog_rum_application
+    retentionFilterIdsSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+
+---
+
+apiVersion: datadog.upbound.io/v1alpha1
+kind: RUMApplication
+metadata:
+  annotations:
+    meta.upbound.io/example-id: datadog/v1alpha1/rumretentionfiltersorder
+  labels:
+    testing.upbound.io/example-name: my_rum_application
+  name: my-rum-application
+spec:
+  forProvider:
+    name: my-rum-application-test
+    type: browser
+
+---
+
+apiVersion: datadog.upbound.io/v1alpha1
+kind: RUMRetentionFilter
+metadata:
+  annotations:
+    meta.upbound.io/example-id: datadog/v1alpha1/rumretentionfiltersorder
+  labels:
+    testing.upbound.io/example-name: new_rum_retention_filter
+  name: new-rum-retention-filter
+spec:
+  forProvider:
+    applicationIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: datadog_rum_application
+    enabled: true
+    eventType: action
+    name: testing.rum.retention_filter
+    query: '@session.has_replay:true'
+    sampleRate: 60

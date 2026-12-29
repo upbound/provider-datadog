@@ -109,6 +109,7 @@
 "datadog_rum_operation",
 "datadog_rum_operation_journey_link",
 "datadog_rum_retention_filter",
+"datadog_rum_retention_filters_order",
 "datadog_rum_retention_quota",
 "datadog_saml_idp_metadata",
 "datadog_secure_embed_dashboard",
